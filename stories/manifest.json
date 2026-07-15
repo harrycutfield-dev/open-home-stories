@@ -1,0 +1,61 @@
+[
+  {
+    "address": "B/394 East Coast Road, Sunnynook",
+    "source": "photos",
+    "media_path": "stories/B-394-East-Coast-STORY.mp4",
+    "media_type": "video",
+    "text": "Open Home\nSaturday 10:15am – 10:45am\nSunday 10:15am – 10:30am",
+    "schedule_at": [
+      "2026-07-18T08:00:00+12:00",
+      "2026-07-19T08:00:00+12:00"
+    ],
+    "link": "https://www.trademe.co.nz/a/property/residential/sale/auckland/north-shore-city/sunnynook/listing/5613281457"
+  },
+  {
+    "address": "2/8 Park Rise, Campbells Bay",
+    "source": "photos",
+    "media_path": "stories/2-8-Park-Rise-STORY.mp4",
+    "media_type": "video",
+    "text": "Open Home\nSaturday 11:00am – 11:30am\nSunday 11:00am – 11:30am",
+    "schedule_at": [
+      "2026-07-18T08:00:00+12:00",
+      "2026-07-19T08:00:00+12:00"
+    ],
+    "link": "https://www.trademe.co.nz/a/property/residential/sale/auckland/north-shore-city/campbells-bay/listing/6004854005"
+  },
+  {
+    "address": "8 Aberdeen Road, Campbells Bay",
+    "source": "reel",
+    "media_path": "stories/8-Aberdeen-STORY.mp4",
+    "media_type": "video",
+    "text": "Open Home\nSaturday 12:00pm – 12:30pm\nSunday 12:00pm – 12:30pm",
+    "schedule_at": [
+      "2026-07-18T08:00:00+12:00",
+      "2026-07-19T08:00:00+12:00"
+    ],
+    "link": "https://www.trademe.co.nz/a/property/residential/sale/auckland/north-shore-city/campbells-bay/listing/6014336886"
+  },
+  {
+    "address": "504 Beach Road, Murrays Bay",
+    "source": "reel",
+    "media_path": "stories/504-Beach-STORY.mp4",
+    "media_type": "video",
+    "text": "Open Home\nSaturday 1:00pm – 1:30pm\nSunday 1:00pm – 1:30pm",
+    "schedule_at": [
+      "2026-07-18T08:00:00+12:00",
+      "2026-07-19T08:00:00+12:00"
+    ],
+    "link": "https://www.trademe.co.nz/a/property/residential/sale/auckland/north-shore-city/murrays-bay/listing/5990383323"
+  },
+  {
+    "address": "26 Baltimore Place, Forrest Hill",
+    "source": "reel",
+    "media_path": "stories/26-Baltimore-STORY.mp4",
+    "media_type": "video",
+    "text": "Open Home\nSunday 1:45pm – 2:15pm",
+    "schedule_at": [
+      "2026-07-19T08:00:00+12:00"
+    ],
+    "link": "https://www.trademe.co.nz/a/property/residential/sale/auckland/north-shore-city/forrest-hill/listing/5946332724"
+  }
+]
