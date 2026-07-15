@@ -1,0 +1,15 @@
+{
+  "_comment": "Repo-side config for the GitHub Actions poster. NO SECRETS HERE — meta.access_token, meta.ig_user_id, meta.page_id and meta.public_base_url are injected from GitHub Secrets as env vars (META_ACCESS_TOKEN, META_IG_USER_ID, META_PAGE_ID, META_PUBLIC_BASE_URL) by .github/workflows/post-stories.yml.",
+  "meta": {
+    "graph_version": "v21.0"
+  },
+  "platforms": ["instagram", "facebook"],
+  "mode": "draft",
+  "post_days": ["thu", "fri", "sat"],
+  "post_time_nz": "18:00",
+  "stagger_minutes": 3,
+  "link_mode": "sticker",
+  "_order_rule": "Stories post ONE BY ONE, staggered by stagger_minutes. IG/FB show stories in POSTING order, so the queue is sorted: reel-derived properties FIRST, photo-showcase properties LAST.",
+  "_post_days": "Same set re-posted Thu + Fri + Sat 18:00 NZ (a Story lives 24h). The Saturday 18:00 story expires Sunday 18:00, so it covers Sunday's open homes — that is why there is no Sunday post.",
+  "_mode": "The workflow passes --publish on scheduled runs, which overrides this. mode:'draft' only affects local runs (dry run). The Graph API has no draft state: publishing is live and immediate."
+}

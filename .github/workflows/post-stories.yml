@@ -1,0 +1,78 @@
+name: Post open-home stories
+
+# Posts Thu + Fri + Sat at 18:00 NZ. A Story lives 24h, so the same set goes out each of the three
+# days — and Saturday 18:00 expires Sunday 18:00, which covers Sunday's open homes.
+#
+# GitHub cron is UTC and has NO daylight-saving awareness. Auckland is UTC+12 (NZST) in winter and
+# UTC+13 (NZDT) in summer, so 18:00 NZ is 06:00Z or 05:00Z depending on the season. We fire at BOTH
+# and let the gate step drop the wrong one — otherwise the post drifts an hour twice a year.
+on:
+  schedule:
+    - cron: '0 5,6 * * 4,5,6'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Actually post live? (false = dry run)'
+        type: boolean
+        default: false
+      only:
+        description: 'Optional: substring of one address, to test a single Story'
+        required: false
+        type: string
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gate — only run at 18:00 Auckland (Thu/Fri/Sat)
+        id: gate
+        run: |
+          echo "Auckland now: $(TZ=Pacific/Auckland date)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "manual run"; echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          HOUR=$(TZ=Pacific/Auckland date +%H)
+          DOW=$(TZ=Pacific/Auckland date +%u)   # 4=Thu 5=Fri 6=Sat
+          if [ "$HOUR" = "18" ] && [ "$DOW" -ge 4 ] && [ "$DOW" -le 6 ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "not 18:00 Thu/Fri/Sat in Auckland — skipping"
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check there is a manifest to post
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          test -f stories/manifest.json || { echo "::error::stories/manifest.json missing — the Thursday build did not push. Nothing to post."; exit 1; }
+          python3 -c "import json;m=json.load(open('stories/manifest.json'));print(f'{len(m)} properties queued')"
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        if: steps.gate.outputs.run == 'yes'
+        run: pip install --quiet requests
+
+      - name: Post stories
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          # Instagram fetches the video BY URL — it cannot be uploaded. These are the raw URLs of
+          # the MP4s the Thursday build pushed into stories/.
+          META_PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/stories
+        run: |
+          set -o pipefail
+          ARGS="--config config.json --manifest stories/manifest.json"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.publish }}" = "true" ]; then
+            ARGS="$ARGS --publish"
+          else
+            echo "DRY RUN (tick 'publish' to post live)"
+          fi
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only '${{ inputs.only }}'"; fi
+          eval python3 meta_stories.py $ARGS
